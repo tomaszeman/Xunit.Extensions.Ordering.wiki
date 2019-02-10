@@ -6,4 +6,4 @@
 
 - .NET Core 2.x.
 
-- may work in *.NET 4.5.2+
+- .NET 4.5.2+
