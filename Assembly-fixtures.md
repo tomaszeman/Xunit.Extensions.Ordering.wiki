@@ -11,9 +11,9 @@ You can mix both approaches but I strongly recommend `IAssemblyFixture<TFixture>
 ```csharp
 public class TC
 {
-	private readonly AsmFixture1 _fixture;
+	private readonly AssemblyFixture1 _fixture;
 
-	public TC(AsmFixture1 fixture)
+	public TC(AssemblyFixture1 fixture)
 	{
 		_fixture = fixture;
 	}
@@ -22,13 +22,13 @@ public class TC
 #### Using `IAssemblyFixture<TFixture>`
 ```csharp
 public class TC : 
-	IAssemblyFixture<AsmFixture1>,
-	IAssemblyFixture<AsmFixture2>
+	IAssemblyFixture<AssemblyFixture1>,
+	IAssemblyFixture<AssemblyFixture2>
 {
-	private readonly AsmFixture1 _fixture1;
-	private readonly AsmFixture2 _fixture2;
+	private readonly AssemblyFixture1 _fixture1;
+	private readonly AssemblyFixture2 _fixture2;
 
-	public TC(AsmFixture1 fixture1, AsmFixture2 fixture2)
+	public TC(AssemblyFixture1 fixture1, AssemblyFixture2 fixture2)
 	{
 		_fixture1 = fixture1;
 		_fixture2 = fixture2;
@@ -39,11 +39,11 @@ public class TC :
 ```csharp
 public class TC
 {
-	private readonly AsmFixture1 _fixture1;
-	private readonly AsmFixture2 _fixture2;
+	private readonly AssemblyFixture1 _fixture1;
+	private readonly AssemblyFixture2 _fixture2;
 	private readonly ITestOutputHelper _output;
 
-	public TC(AsmFixture1 fixture1, ITestOutputHelper output, AsmFixture2 fixture2)
+	public TC(AssemblyFixture1 fixture1, ITestOutputHelper output, AssemblyFixture2 fixture2)
 	{
 		_fixture1 = fixture1;
 		_fixture2 = fixture2;
@@ -53,12 +53,12 @@ public class TC
 ```
 ### IAsyncLifetime
 ```csharp
-public class AsmFixture : IAsyncLifetime
+public class AssemblyFixture : IAsyncLifetime
 {
 	public IMessageSink MesssageSink { get; }
 	public bool Initialized { get; private set; } = false;
 
-	public AsmFixture(IMessageSink messsageSink)
+	public AssemblyFixture(IMessageSink messsageSink)
 	{
 		MesssageSink = messsageSink;
 	}
